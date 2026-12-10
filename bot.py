@@ -79,9 +79,9 @@ async def show_list(q, c):
 
     # Tahlil uchun: Railway logida birinchi giftning haqiqiy maydonlari ko'rinadi
     logging.info("MARKETAPP_SAMPLE: %s", str(raw[:1])[:1000])
-
+        await c.bot.send_message(ADMIN_ID, str(raw[:1])[:3500])
     catalog = []
-    for i in raw[:10]:
+    for i in raw[:15]:
         if not isinstance(i, dict):
             continue
         addr = pick(i, "address", "nft_address", "nft", "id") or find(i, "address", "addr")
